@@ -1,27 +1,5 @@
-import CustomCursor from "@/components/CustomCursor";
-import Navbar from "@/components/Navbar";
-import HeroSection from "@/components/HeroSection";
-import MarqueeBanner from "@/components/MarqueeBanner";
-import WorkSection from "@/components/WorkSection";
-import SkillsSection from "@/components/SkillsSection";
-import AboutSection from "@/components/AboutSection";
-import ContactSection from "@/components/ContactSection";
-import Footer from "@/components/Footer";
+import PortfolioShell from "@/components/PortfolioShell";
 
 export default function Home() {
-  return (
-    <>
-      <CustomCursor />
-      <Navbar />
-      <main>
-        <HeroSection />
-        <MarqueeBanner />
-        <WorkSection />
-        <SkillsSection />
-        <AboutSection />
-        <ContactSection />
-      </main>
-      <Footer />
-    </>
-  );
+  return <PortfolioShell />;
 }
