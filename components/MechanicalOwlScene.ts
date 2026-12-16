@@ -201,10 +201,8 @@ function createMiniGearGeometry(
 
   const geo = new THREE.ExtrudeGeometry(shape, {
     depth: thickness,
-    bevelEnabled: true,
-    bevelThickness: 0.004,
-    bevelSize: 0.004,
-    bevelSegments: 1,
+    bevelEnabled: false,
+    curveSegments: 10,
   });
   geo.translate(0, 0, -thickness / 2);
   return geo;
@@ -335,13 +333,12 @@ export function buildMechanicalOwlScene(): MechanicalOwlSceneHandles {
     })
   );
   const eyeGlassMat = trackMat(
-    new THREE.MeshPhysicalMaterial({
+    new THREE.MeshStandardMaterial({
       color: 0xe0f2fe,
       transparent: true,
       opacity: 0.34,
       roughness: 0.05,
-      metalness: 0.1,
-      reflectivity: 0.95,
+      metalness: 0.14,
       depthWrite: false,
     })
   );

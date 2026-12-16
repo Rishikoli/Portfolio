@@ -67,11 +67,8 @@ function createGearGeometry(
 
   const geo = new THREE.ExtrudeGeometry(shape, {
     depth: thickness,
-    bevelEnabled: true,
-    bevelThickness: 0.006,
-    bevelSize: 0.005,
-    bevelSegments: 1,
-    curveSegments: 16,
+    bevelEnabled: false,
+    curveSegments: 10,
   });
   geo.rotateX(-Math.PI / 2);
   geo.translate(0, -thickness / 2, 0);
@@ -96,10 +93,7 @@ function createDauphineHandGeometry(
 
   const geo = new THREE.ExtrudeGeometry(shape, {
     depth: thickness,
-    bevelEnabled: true,
-    bevelThickness: 0.004,
-    bevelSize: 0.004,
-    bevelSegments: 1,
+    bevelEnabled: false,
   });
   geo.rotateX(-Math.PI / 2);
   geo.translate(0, -thickness / 2, 0);
@@ -461,13 +455,12 @@ export function buildMechanicalWatchScene(): WatchSceneHandles {
     })
   );
   const crystalMat = trackMat(
-    new THREE.MeshPhysicalMaterial({
+    new THREE.MeshStandardMaterial({
       color: 0xe0f2fe,
       transparent: true,
       opacity: 0.2,
-      roughness: 0.04,
-      metalness: 0.08,
-      reflectivity: 0.95,
+      roughness: 0.05,
+      metalness: 0.14,
       depthWrite: false,
       side: THREE.DoubleSide,
     })

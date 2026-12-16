@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
 import { Code2, GitBranch, Layers } from "lucide-react";
 import { EXPEDITIONS, type ExpeditionId } from "@/data/portfolio";
@@ -19,6 +19,18 @@ export default function BlueprintsSection() {
   const [activeId, setActiveId] = useState<ExpeditionId>("nexus");
   const [selectedStageIdx, setSelectedStageIdx] = useState(-1);
   const [exploded3D, setExploded3D] = useState(true);
+
+  useEffect(() => {
+    const preload = () => {
+      void import("./BlueprintModel3D");
+    };
+    if ("requestIdleCallback" in window) {
+      const id = window.requestIdleCallback(preload, { timeout: 1200 });
+      return () => window.cancelIdleCallback(id);
+    }
+    const timer = globalThis.setTimeout(preload, 350);
+    return () => globalThis.clearTimeout(timer);
+  }, []);
 
   const project = EXPEDITIONS.find((p) => p.id === activeId) ?? EXPEDITIONS[0];
   const activeStage =
